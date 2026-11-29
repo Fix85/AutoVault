@@ -2,6 +2,7 @@ package dev.fix85;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import com.google.gson.JsonParseException;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -41,12 +42,12 @@ public class Config {
             if (Files.exists(path)) {
                 String json = Files.readString(path);
                 Config loaded = GSON.fromJson(json, Config.class);
-                if (loaded != null) INSTANCE = loaded;
+                INSTANCE = loaded != null ? loaded : defaults();
             } else {
                 INSTANCE = defaults();
                 save();
             }
-        } catch (IOException e) {
+        } catch (IOException | JsonParseException e) {
             INSTANCE = defaults();
         }
         if (INSTANCE.filter == null) INSTANCE.filter = new LinkedHashSet<>();
