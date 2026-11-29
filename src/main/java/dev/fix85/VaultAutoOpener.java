@@ -21,8 +21,6 @@ import net.minecraft.util.hit.HitResult;
 import net.minecraft.util.math.BlockPos;
 import net.minecraft.world.World;
 
-import java.util.Optional;
-
 public final class VaultAutoOpener {
     private static int cooldown = 0;
 
