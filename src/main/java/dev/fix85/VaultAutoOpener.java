@@ -62,13 +62,11 @@ public final class VaultAutoOpener {
                     if (be instanceof VaultBlockEntity vault) {
                         try {
                             NbtCompound nbt = vault.createNbtWithIdentifyingData(world.getRegistryManager());
-                            if (nbt.contains("shared_data")) {
-                                NbtCompound shared = nbt.getCompound("shared_data");
-                                if (shared.contains("display_item")) {
-                                    NbtCompound item = shared.getCompound("display_item");
-                                    if (hasWindBurst(item)) {
-                                        isWindBurstBook = true;
-                                    }
+                            Optional<NbtCompound> sharedOpt = nbt.getCompound("shared_data");
+                            if (sharedOpt.isPresent()) {
+                                Optional<NbtCompound> itemOpt = sharedOpt.get().getCompound("display_item");
+                                if (itemOpt.isPresent() && hasWindBurst(itemOpt.get())) {
+                                    isWindBurstBook = true;
                                 }
                             }
                         } catch (Throwable ignored) {}
@@ -133,13 +131,15 @@ public final class VaultAutoOpener {
             return null;
         }
 
-        if (!nbt.contains("shared_data")) return null;
-        NbtCompound shared = nbt.getCompound("shared_data");
+        Optional<NbtCompound> sharedOpt = nbt.getCompound("shared_data");
+        if (sharedOpt.isEmpty()) return null;
+        NbtCompound shared = sharedOpt.get();
 
-        if (!shared.contains("display_item")) return null;
-        NbtCompound item = shared.getCompound("display_item");
+        Optional<NbtCompound> itemOpt = shared.getCompound("display_item");
+        if (itemOpt.isEmpty()) return null;
+        NbtCompound item = itemOpt.get();
 
-        return item.getString("id");
+        return item.getString("id").orElse("");
     }
 
     private static boolean displayItemPassesFilter(World world, BlockPos pos) {
@@ -159,11 +159,11 @@ public final class VaultAutoOpener {
                 DynamicRegistryManager drm = world.getRegistryManager();
                 try {
                     NbtCompound nbt = vault.createNbtWithIdentifyingData(drm);
-                    if (nbt.contains("shared_data")) {
-                        NbtCompound shared = nbt.getCompound("shared_data");
-                        if (shared.contains("display_item")) {
-                            NbtCompound item = shared.getCompound("display_item");
-                            return hasWindBurst(item);
+                    Optional<NbtCompound> sharedOpt = nbt.getCompound("shared_data");
+                    if (sharedOpt.isPresent()) {
+                        Optional<NbtCompound> itemOpt = sharedOpt.get().getCompound("display_item");
+                        if (itemOpt.isPresent()) {
+                            return hasWindBurst(itemOpt.get());
                         }
                     }
                 } catch (Throwable ignored) {}
@@ -175,13 +175,18 @@ public final class VaultAutoOpener {
     }
 
     private static boolean hasWindBurst(NbtCompound item) {
-        if (!item.contains("components")) return false;
-        NbtCompound comps = item.getCompound("components");
+        Optional<NbtCompound> compsOpt = item.getCompound("components");
+        if (compsOpt.isEmpty()) return false;
+        NbtCompound comps = compsOpt.get();
 
-        if (!comps.contains("minecraft:stored_enchantments")) return false;
-        NbtCompound stored = comps.getCompound("minecraft:stored_enchantments");
+        Optional<NbtCompound> storedOpt = comps.getCompound("minecraft:stored_enchantments");
+        if (storedOpt.isEmpty()) {
+            return false;
+        }
+        NbtCompound stored = storedOpt.get();
 
-        NbtCompound levels = stored.contains("levels") ? stored.getCompound("levels") : stored;
+        Optional<NbtCompound> levelsOpt = stored.getCompound("levels");
+        NbtCompound levels = levelsOpt.orElse(stored);
         return levels.contains("minecraft:wind_burst");
     }
 }

@@ -230,16 +230,16 @@ public class AutoVaultConfigScreen extends Screen {
         super.render(context, mouseX, mouseY, delta);
         int cx = this.width / 2;
 
-        context.drawCenteredTextWithShadow(this.textRenderer, this.title, cx, 12, 0xFFFFFF);
+        context.drawCenteredTextWithShadow(this.textRenderer, this.title, cx, 12, 0xFFFFFFFF);
         
-        context.drawCenteredTextWithShadow(this.textRenderer, Text.translatable("autovault.gui.general"), cx - 125, 42, 0xAAAAAA);
-        context.drawCenteredTextWithShadow(this.textRenderer, Text.translatable("autovault.gui.presets"), cx, 42, 0xAAAAAA);
-        context.drawCenteredTextWithShadow(this.textRenderer, Text.translatable("autovault.gui.custom_list"), cx + 127, 42, 0xAAAAAA);
+        context.drawCenteredTextWithShadow(this.textRenderer, Text.translatable("autovault.gui.general"), cx - 125, 42, 0xFFAAAAAA);
+        context.drawCenteredTextWithShadow(this.textRenderer, Text.translatable("autovault.gui.presets"), cx, 42, 0xFFAAAAAA);
+        context.drawCenteredTextWithShadow(this.textRenderer, Text.translatable("autovault.gui.custom_list"), cx + 127, 42, 0xFFAAAAAA);
 
         if (extraCustomCount > 0) {
             context.drawCenteredTextWithShadow(this.textRenderer, 
                     Text.translatable("autovault.gui.more_items", String.valueOf(extraCustomCount)), 
-                    cx + 127, 160, 0x888888);
+                    cx + 127, 160, 0xFF888888);
         }
 
         String filterText = Config.get().filter.isEmpty()
@@ -248,6 +248,6 @@ public class AutoVaultConfigScreen extends Screen {
         Text hintText = Text.translatable("autovault.gui.active_filter", filterText);
         
         context.drawCenteredTextWithShadow(this.textRenderer, Text.literal("§7").append(hintText),
-                cx, this.height - 18, 0xAAAAAA);
+                cx, this.height - 18, 0xFFAAAAAA);
     }
 }
