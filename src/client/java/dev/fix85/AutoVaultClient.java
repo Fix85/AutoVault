@@ -47,8 +47,8 @@ public class AutoVaultClient implements ClientModInitializer {
                 }
             }
             while (openGuiKey.consumeClick()) {
-                if (client.screen == null) {
-                    client.setScreen(new AutoVaultConfigScreen(null));
+                if (client.gui.screen() == null) {
+                    client.gui.setScreen(new AutoVaultConfigScreen(null));
                 }
             }
         });

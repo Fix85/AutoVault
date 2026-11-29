@@ -223,7 +223,7 @@ public class AutoVaultConfigScreen extends Screen {
     @Override
     public void onClose() {
         Config.save();
-        if (this.minecraft != null) this.minecraft.setScreen(parent);
+        if (this.minecraft != null) this.minecraft.gui.setScreen(parent);
     }
 
     @Override
